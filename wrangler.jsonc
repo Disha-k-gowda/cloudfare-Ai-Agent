@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "research-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-02-04",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Durable Objects — required by the Agents SDK
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RESEARCH_AGENT",
+        "class_name": "ResearchAgent"
+      }
+    ]
+  },
+
+  // SQLite migration for persistent per-agent memory
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ResearchAgent"]
+    }
+  ],
+
+  // Workers AI binding — gives access to Llama 3.3 (free on Workers)
+  "ai": {
+    "binding": "AI"
+  }
+}
